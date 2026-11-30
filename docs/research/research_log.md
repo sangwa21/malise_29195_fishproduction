@@ -8,7 +8,7 @@
 - **Student ID:** 29195
 - **Course:** INSY 8311 – Database Development with PL/SQL
 - **Academic Year:** 2026–2027
-- **Semester:** I
+
 
 ### 2. Purpose of Research
 

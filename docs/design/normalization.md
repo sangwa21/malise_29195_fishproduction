@@ -98,3 +98,47 @@ The proposed key must be verified against the Rwanda-only dataset before impleme
 The original dataset already satisfies the basic structure of 1NF. The proposed logical design separates reference information from production observations to create a more organized relational database in 3NF.
 
 The final database will contain Rwanda's aquaculture production records only.
+
+## 2NF Verification Using Rwanda Records
+
+The original Rwanda dataset has no repeating groups, and each field contains one value. Its proposed composite primary key is:
+
+(country_code, species_code, area_code, environment_code, measure_code, production_year)
+
+The non-key attributes production_value and status_code depend on the complete composite key. There are no partial dependencies identified. Therefore, the original observation structure already satisfies 2NF, and no additional split is required at this stage.
+
+Example records:
+
+| Country | Species | Area | Environment | Measure | Year | Value | Status |
+|---|---|---|---|---|---|---|---|
+| 646 | FCP | 1 | IN | Q_tlw | 1983 | 3 | A |
+| 646 | FCP | 1 | IN | Q_tlw | 1985 | 4 | A |
+| 646 | FCP | 1 | IN | Q_tlw | 1986 | 10 | I |
+
+## 3NF Decomposition Using Rwanda Records
+
+To achieve the logical 3NF design, reference codes are stored in separate tables. The production table stores the codes as foreign keys instead of repeating their descriptive information.
+
+The following examples show the production records after decomposition:
+
+| Country code | Species code | Area code | Environment code | Measure code | Year | Value | Status code |
+|---|---|---|---|---|---|---|---|
+| 646 | FCP | 1 | IN | Q_tlw | 1983 | 3 | A |
+| 646 | FCP | 1 | IN | Q_tlw | 1985 | 4 | A |
+| 646 | FCP | 1 | IN | Q_tlw | 1986 | 10 | I |
+
+The corresponding reference records include:
+
+| Table | Example records |
+|---|---|
+| COUNTRIES | 646 |
+| SPECIES | FCP |
+| FAO_AREAS | 1 |
+| ENVIRONMENTS | IN |
+| MEASURES | Q_tlw |
+| STATUSES | A, I |
+
+The official descriptions of these codes will be obtained from FAO metadata rather than guessed.
+
+This decomposition separates reference information from production observations and reduces repeated descriptive data.
+

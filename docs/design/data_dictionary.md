@@ -124,3 +124,36 @@ Each production observation must reference one existing record in each lookup ta
 This is the logical data dictionary. Oracle data types, column sizes, and detailed constraint names will be specified during physical database design.
 
 The composite key and uniqueness must be verified against the complete Rwanda-only dataset before implementation.
+
+##  Raw Dataset to 3NF Table Mapping
+
+The original FAO CSV contains eight columns. Each column is mapped to the following target table and column.
+
+| Original CSV column | Target table | Target column |
+|---|---|---|
+| COUNTRY.UN_CODE | COUNTRIES | country_code |
+| SPECIES.ALPHA_3_CODE | SPECIES | species_code |
+| AREA.CODE | FAO_AREAS | area_code |
+| ENVIRONMENT.ALPHA_2_CODE | ENVIRONMENTS | environment_code |
+| MEASURE | MEASURES | measure_code |
+| PERIOD | AQUACULTURE_PRODUCTION | production_year |
+| VALUE | AQUACULTURE_PRODUCTION | production_value |
+| STATUS | STATUSES and AQUACULTURE_PRODUCTION | status_code |
+
+### Planned Data Type Conversions
+
+| Original field | Planned logical type | Reason |
+|---|---|---|
+| COUNTRY.UN_CODE | Integer | Country code is numeric |
+| SPECIES.ALPHA_3_CODE | Text | Species codes contain letters |
+| AREA.CODE | Integer | Area code is numeric |
+| ENVIRONMENT.ALPHA_2_CODE | Text | Environment code contains letters |
+| MEASURE | Text | Measure code contains letters and underscores |
+| PERIOD | Integer | Represents the production year |
+| VALUE | Decimal | Represents production quantity |
+| STATUS | Text | Represents a status code |
+
+The original CSV will remain unchanged in `data/raw/`. Type conversion and cleaning will be performed during Phase IV.
+
+Only Rwanda records (country code 646) will be loaded into the project database.
+

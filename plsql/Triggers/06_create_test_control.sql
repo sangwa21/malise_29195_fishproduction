@@ -1,0 +1,15 @@
+-- Student: Malise Uwase Sangwa
+-- Student ID: 29195
+-- Group: B
+-- Project: Rwanda Fish Production and Sustainability Monitoring System
+
+CREATE TABLE PHASE6_TEST_CONTROL (
+    CONTROL_ID NUMBER PRIMARY KEY,
+    TEST_DATE DATE,
+    CONSTRAINT CK_TEST_CONTROL CHECK (CONTROL_ID = 1)
+);
+
+INSERT INTO PHASE6_TEST_CONTROL (CONTROL_ID, TEST_DATE)
+VALUES (1, NULL);
+
+COMMIT;

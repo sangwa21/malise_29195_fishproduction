@@ -1,0 +1,18 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+PROCEDURE: DELETE_PRODUCTION_RECORD
+
+TEST 1: Delete an existing temporary record
+Input: Temporary Rwanda FCP record for year 2025.
+Expected: Record should be deleted.
+Actual: Record count changed from 1 to 0.
+Result: Passed.
+
+Cleanup:
+The temporary record was deleted and the transaction committed.
+
+Final verification:
+Original production record count remained 146.

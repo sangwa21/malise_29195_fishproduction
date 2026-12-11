@@ -1,0 +1,19 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+PROCEDURE: GET_PRODUCTION_SUMMARY
+
+TEST 1: Valid year
+Input: 2024
+Expected: Return total records, total quantity and average quantity.
+Actual: 5 records, total quantity 8392, average quantity 1678.4.
+Result: Passed.
+
+TEST 2: Invalid year
+Input: 2099
+Result: Passed. ORA-20007 displayed.
+
+Final verification:
+The procedure returned the correct summary for 2024.

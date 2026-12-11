@@ -1,0 +1,28 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+ANALYTICAL QUERIES
+
+QUERY 1: RANK()
+Purpose: Rank fish species by production quantity within each year.
+Result: Executed successfully. Returned 146 records.
+
+QUERY 2: DENSE_RANK()
+Purpose: Rank annual production totals.
+Result: Executed successfully. Returned 47 years.
+
+QUERY 3: LAG()
+Purpose: Compare each year's production with the previous year.
+Result: Executed successfully. Returned 47 years.
+2024 production: 8392 tonnes.
+2023 production: 7502 tonnes.
+
+QUERY 4: Running SUM()
+Purpose: Calculate cumulative production over the years.
+Result: Executed successfully. Returned 47 years.
+Cumulative production: 55072.01 tonnes.
+
+Final result:
+All four analytical queries executed successfully.

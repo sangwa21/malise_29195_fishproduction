@@ -1,0 +1,245 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 10 04:21:46 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\USER\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_21240.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: akjkyx37y0xpm Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => TRUE); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 0
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 09hr97yu1nzpw Plan Hash: 2598203627
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") 
+FROM
+ (SELECT /*+ IGNORE_WHERE_CLAUSE NO_PARALLEL("AQUACULTURE_PRODUCTION") 
+  FULL("AQUACULTURE_PRODUCTION") NO_PARALLEL_INDEX("AQUACULTURE_PRODUCTION") 
+  */ :"SYS_B_2" AS C1, CASE WHEN "AQUACULTURE_PRODUCTION"."COUNTRY_CODE"=
+  :"SYS_B_3" THEN :"SYS_B_4" ELSE :"SYS_B_5" END AS C2 FROM 
+  "SANGWA_ADMIN"."AQUACULTURE_PRODUCTION" "AQUACULTURE_PRODUCTION") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  9pwk9p4bt10cygbusbh3g0d3u8 (cr=0 pr=0 pw=0 time=97 us starts=1)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0    TABLE ACCESS FULL AQUACULTURE_PRODUCTION (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=1066 card=82)
+
+********************************************************************************
+
+SQL ID: 6kvz13j2uaur0 Plan Hash: 332749452
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS  RESULT_CACHE(SNAPSHOT=3600) 
+  opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) 
+  NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_0"), 
+  NVL(SUM(C2),:"SYS_B_1"), NVL(SUM(C3),:"SYS_B_2") 
+FROM
+ (SELECT /*+ NO_PARALLEL("AQUACULTURE_PRODUCTION") 
+  INDEX("AQUACULTURE_PRODUCTION" PK_AQUACULTURE_PRODUCTION) 
+  NO_PARALLEL_INDEX("AQUACULTURE_PRODUCTION") */ :"SYS_B_3" AS C1, :"SYS_B_4" 
+  AS C2, :"SYS_B_5" AS C3  FROM "SANGWA_ADMIN"."AQUACULTURE_PRODUCTION" 
+  "AQUACULTURE_PRODUCTION" WHERE "AQUACULTURE_PRODUCTION"."COUNTRY_CODE"=
+  :"SYS_B_6" AND ROWNUM <= :"SYS_B_7") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  8gs37zddqvq075nfcy2cx32znq (cr=0 pr=0 pw=0 time=66 us starts=1)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0    VIEW  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=39 card=1)
+         0          0          0     COUNT STOPKEY (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0      INDEX RANGE SCAN PK_AQUACULTURE_PRODUCTION (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=13 card=1)(object id 75727)
+
+********************************************************************************
+
+SQL ID: 9babjv8yq8ru3 Plan Hash: 0
+
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       2        0.00          0.00
+  SQL*Net message from client                     2       63.69         79.99
+********************************************************************************
+
+SQL ID: ak6dyx58a4hwu Plan Hash: 1118827655
+
+SELECT PRODUCTION_YEAR,       SUM(PRODUCTION_VALUE) AS TOTAL_PRODUCTION 
+FROM
+ AQUACULTURE_PRODUCTION WHERE COUNTRY_CODE = 646 GROUP BY PRODUCTION_YEAR 
+  ORDER BY PRODUCTION_YEAR
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.00          0          2          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        5      0.00       0.00          0          7          0          48
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.01       0.00          0          9          0          48
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        48         48         48  SORT GROUP BY (cr=7 pr=0 pw=0 time=839 us starts=1 cost=4 size=5694 card=146)
+       147        147        147   TABLE ACCESS FULL AQUACULTURE_PRODUCTION (cr=7 pr=0 pw=0 time=703 us starts=1 cost=3 size=5694 card=146)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       5        0.00          0.00
+  SQL*Net message from client                     5        0.01          0.01
+********************************************************************************
+
+SQL ID: ggdxxuaamw212 Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_DISABLE; END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.01          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.01       0.01          0          2          0           0
+Execute      5      0.00       0.01          0          0          0           4
+Fetch        5      0.00       0.00          0          7          0          48
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       14      0.02       0.03          0          9          0          52
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 1
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       8        0.00          0.00
+  SQL*Net message from client                     8       63.69         80.01
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.01       0.01          0          0          0           0
+Fetch        2      0.00       0.00          0          0          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.01       0.01          0          0          0           2
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 2
+
+    6  user  SQL statements in session.
+    0  internal SQL statements in session.
+    6  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\USER\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_21240.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       6  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       6  SQL statements in trace file.
+       6  unique SQL statements in trace file.
+     215  lines in trace file.
+      80  elapsed seconds in trace file.
+
+

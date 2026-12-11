@@ -156,4 +156,3 @@ The original FAO CSV contains eight columns. Each column is mapped to the follow
 The original CSV will remain unchanged in `data/raw/`. Type conversion and cleaning will be performed during Phase IV.
 
 Only Rwanda records (country code 646) will be loaded into the project database.
-

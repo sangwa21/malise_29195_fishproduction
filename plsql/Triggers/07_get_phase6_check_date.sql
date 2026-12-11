@@ -1,0 +1,24 @@
+-- Student: Malise Uwase Sangwa
+-- Student ID: 29195
+-- Group: B
+-- Project: Rwanda Fish Production and Sustainability Monitoring System
+
+CREATE OR REPLACE FUNCTION GET_PHASE6_CHECK_DATE
+RETURN DATE
+IS
+    V_TEST_DATE DATE;
+BEGIN
+    SELECT NVL(TEST_DATE, TRUNC(SYSDATE))
+    INTO V_TEST_DATE
+    FROM PHASE6_TEST_CONTROL
+    WHERE CONTROL_ID = 1;
+
+    RETURN V_TEST_DATE;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN TRUNC(SYSDATE);
+    WHEN OTHERS THEN
+        RAISE;
+END;
+/

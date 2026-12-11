@@ -1,0 +1,23 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+PROCEDURE: ADD_PRODUCTION_RECORD
+
+TEST 1: Valid Rwanda production record
+Input: Country 646, value 12.5, year 2025
+Result: Passed. Record inserted successfully.
+
+TEST 2: Invalid country
+Input: Country 840
+Result: Passed. ORA-20001 displayed.
+Only Rwanda records are allowed.
+
+TEST 3: Negative production value
+Input: -5
+Result: Passed. ORA-20002 displayed.
+Production value must be zero or greater.
+
+Final verification:
+Original production record count: 146.

@@ -1,0 +1,23 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+PACKAGE: FISH_PRODUCTION_PKG
+
+TEST 1: TOTAL_PRODUCTION
+Input: Year 2024
+Expected: 8392
+Actual: 8392
+Result: Passed.
+
+TEST 2: AVERAGE_PRODUCTION
+Input: Year 2024
+Expected: 1678.4
+Actual: 1678.4
+Result: Passed.
+
+Final verification:
+Package specification: VALID.
+Package body: VALID.
+Both package functions returned the expected results.

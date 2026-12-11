@@ -1,0 +1,27 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+PROCEDURE: BULK_COLLECT_PRODUCTION
+
+TEST 1: Retrieve production records for 2024
+
+Input: Year 2024
+
+Expected: Retrieve all five Rwanda production records for that year.
+
+Actual:
+FCP - 10
+TLN - 7800
+CLZ - 230
+FRF - 350
+ULL - 2
+
+Total records retrieved: 5.
+
+Result: Passed.
+
+Verification:
+The explicit cursor successfully used BULK COLLECT to retrieve the records.
+The procedure compiled successfully with VALID status.

@@ -1,0 +1,13 @@
+# Credentials and environment files
+.env
+*.env
+innovation/.streamlit/secrets.toml
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local backup
+README_before_cleanup.md

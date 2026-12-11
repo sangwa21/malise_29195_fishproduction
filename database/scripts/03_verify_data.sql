@@ -1,0 +1,37 @@
+-- =====================================================
+-- Project: Rwanda Fish Production and Sustainability
+-- Student: Malise Uwase Sangwa
+-- Student ID: 29195
+-- Group: B
+-- Phase IV: Data Verification
+-- =====================================================
+
+-- Total Rwanda production records
+SELECT COUNT(*) AS TOTAL_RECORDS
+FROM AQUACULTURE_PRODUCTION
+WHERE COUNTRY_CODE = 646;
+
+-- Year range
+SELECT MIN(PRODUCTION_YEAR) AS FIRST_YEAR,
+       MAX(PRODUCTION_YEAR) AS LAST_YEAR
+FROM AQUACULTURE_PRODUCTION;
+
+-- Check records from other countries
+SELECT COUNT(*) AS NON_RWANDA
+FROM AQUACULTURE_PRODUCTION
+WHERE COUNTRY_CODE <> 646;
+
+-- Check duplicate production records
+SELECT COUNTRY_CODE, SPECIES_CODE, AREA_CODE,
+       ENVIRONMENT_CODE, MEASURE_CODE, PRODUCTION_YEAR,
+       COUNT(*) AS DUPLICATES
+FROM AQUACULTURE_PRODUCTION
+GROUP BY COUNTRY_CODE, SPECIES_CODE, AREA_CODE,
+         ENVIRONMENT_CODE, MEASURE_CODE, PRODUCTION_YEAR
+HAVING COUNT(*) > 1;
+
+-- Check foreign keys
+SELECT CONSTRAINT_NAME, STATUS
+FROM USER_CONSTRAINTS
+WHERE TABLE_NAME = 'AQUACULTURE_PRODUCTION'
+AND CONSTRAINT_TYPE = 'R';

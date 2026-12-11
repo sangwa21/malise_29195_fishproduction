@@ -1,0 +1,39 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+FUNCTION 1: GET_TOTAL_PRODUCTION
+
+Test: Year 2024
+Expected: 8392
+Actual: 8392
+Result: Passed.
+
+Invalid year: 2099
+Result: Passed. ORA-20011 displayed.
+
+
+FUNCTION 2: GET_AVERAGE_PRODUCTION
+
+Test: Year 2024
+Expected: 1678.4
+Actual: 1678.4
+Result: Passed.
+
+Invalid year: 2099
+Result: Passed. ORA-20012 displayed.
+
+
+FUNCTION 3: GET_SPECIES_PRODUCTION
+
+Test: Species FCP, year 2024
+Expected: 10
+Actual: 10
+Result: Passed.
+
+Invalid year: 2099
+Result: Passed. ORA-20014 displayed.
+
+Missing species code: NULL
+Result: Passed. ORA-20013 displayed.

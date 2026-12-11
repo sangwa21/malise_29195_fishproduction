@@ -1,0 +1,30 @@
+PROJECT: Rwanda Fish Production and Sustainability Monitoring System
+STUDENT: Malise Uwase Sangwa
+STUDENT ID: 29195
+GROUP: B
+
+TRANSACTION CONTROL TESTS
+
+TEST 1: SAVEPOINT and ROLLBACK TO SAVEPOINT
+Action: Created SAVEPOINT BEFORE_TEST.
+Updated 2024 FCP production value from 10 to 999.
+Rolled back to BEFORE_TEST.
+Actual: Value returned to 10.
+Result: Passed.
+
+TEST 2: Full ROLLBACK
+Action: Created SAVEPOINT FULL_ROLLBACK_TEST.
+Updated the value to 888.
+Executed ROLLBACK.
+Actual: Value returned to 10.
+Result: Passed.
+
+TEST 3: COMMIT
+Action: Updated the value to 777 and committed.
+Then restored the original value of 10 and committed.
+Actual: Final value was 10.
+Result: Passed.
+
+Final verification:
+The original production value was preserved.
+The main production table retained 146 records.

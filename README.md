@@ -1,423 +1,356 @@
-﻿# \# Rwanda Fish Production and Sustainability Monitoring System
+﻿# Rwanda Fish Production and Sustainability Monitoring System
 
-#
+## Student Information
 
-# \## Student Information
+- **Student:** Malise Uwase Sangwa
+- **Student ID:** 29195
+- **Group:** B
+- **Course:** INSY 8311 – Database Development with PL/SQL
+- **Lecturer:** Eric Maniraguha
+- **Database:** Oracle Database 21c XE
+- **PDB:** `GROUPB_29195_MALISE_FISH_DB`
+- **Schema:** `SANGWA_ADMIN`
 
-#
+---
 
-# \- \*\*Name:\*\* Malise Uwase Sangwa
+## 1. Project Background
 
-# \- \*\*Student ID:\*\* 29195
+Aquaculture contributes to food supply and livelihoods in Rwanda. Production statistics can help users understand changes over time and support planning.
 
-# \- \*\*Group:\*\* B
+However, production information can be difficult to explore when it is stored in large data files or static tables. Filtering, comparing and reporting records manually can take time.
 
-# \- \*\*Course:\*\* INSY 8311 â€“ Database Development with PL/SQL
+This project develops an Oracle database system that organizes available Rwanda aquaculture production records and makes them easier to query, analyze and explore through an interactive dashboard.
 
-# \- \*\*Lecturer:\*\* Eric Maniraguha
+## 2. Problem Statement
 
-#
+There is a need for an organized way to store and analyze available Rwanda aquaculture production records so that users can retrieve information, compare production over time and generate useful reports.
 
-# \## 1. Project Background
+## 3. Project Aim
 
-#
+To develop a database-driven system using Oracle SQL and PL/SQL to store, manage and analyze available Rwanda aquaculture production data.
 
-# Rwanda's aquaculture sector contributes to the country's fish production. Analyzing production data over time can help identify trends, changes, and unusual variations that may support better planning and fisheries management.
+## 4. Project Objectives
 
-#
+The specific objectives are to:
 
-# This project develops an Oracle PL/SQL database system to organize, manage, and analyze Rwanda's aquaculture production records.
+1. Acquire and prepare Rwanda aquaculture production data from FAO FishStat.
+2. Design and implement a normalized relational database.
+3. Use SQL and PL/SQL to manage, validate and analyze production records.
+4. Apply database security and auditing controls.
+5. Develop an interactive dashboard connected to the Oracle database.
+6. Present production information through charts, summaries and downloadable reports.
 
-#
+## 5. Data Source and Dataset
 
-# \## 2. Problem Statement
+The project uses the **FAO FishStat Global Aquaculture Production – Aquaculture Quantity** dataset.
 
-#
+- **Source:** [FAO Fishery and Aquaculture Statistics](https://www.fao.org/fishery/en/collection/aquaculture)
+- **Dataset release used:** March 2026 release
+- **Country:** Rwanda
+- **Country code:** 646
+- **Year coverage:** 1978–2024
+- **Rwanda records:** 146
+- **Species represented:** 5
+- **Dataset selection:** Rwanda-filtered aquaculture production quantity records.
 
-# Fish production information needs to be properly organized and analyzed to make it easier to understand production trends, changes, and possible unusual variations over time.
+The selected records contain information such as country, species, FAO area, environment, measure, year, production quantity and status.
 
-#
+The dataset is a selected set of aquaculture quantity records. It does not represent every fish production activity in Rwanda.
 
-# \## 3. Project Aim
+**Dataset documentation:** [data/dataset_card.md](data/dataset_card.md)
 
-#
+The dataset card documents the source, selection, fields, preparation, record count and applicable source licence or usage terms. Users should refer to the FAO source and dataset card for the applicable terms of use.
 
-# To develop an Oracle PL/SQL database system that stores, manages, and analyzes fish production data in Rwanda.
+## 6. Business Process Analysis
 
-#
+The business process is titled **Aquaculture Production Data Collection, Validation, Storage and Reporting**.
 
-# \## 4. Project Objectives
+It explains how information moves through the system:
 
-#
+1. Obtain the production dataset from FAO.
+2. Prepare and filter the records for Rwanda.
+3. Validate and organize the data.
+4. Store the records in the Oracle database.
+5. Process and analyze information using SQL and PL/SQL.
+6. Present results through the Streamlit dashboard.
 
-# \- Store Rwanda's fish production data in a structured database.
+The process involves the FAO data source, system administrator, Oracle database, data analyst and dashboard user.
 
-# \- Analyze production trends over different years.
+**Modelling tool:** Canva.
 
-# \- Identify unusual changes in production.
+- [View the editable business process diagram](https://canva.link/7zr3pyg390pq36t)
+- Business process documents: `docs/business_process/`
 
-# \- Generate useful reports using PL/SQL.
+## 7. Database Design
 
-# \- Present results through an interactive, database-connected dashboard.
+The system uses Oracle Database 21c XE with a dedicated Pluggable Database.
 
-#
+**PDB:** `GROUPB_29195_MALISE_FISH_DB`
 
-# \## 5. Data Source
+**Schema:** `SANGWA_ADMIN`
 
-#
+The relational database contains seven normalized tables:
 
-# The project uses the FAO FishStat global aquaculture and fisheries production statistics.
+| Table | Purpose |
+|---|---|
+| COUNTRIES | Stores country information. |
+| SPECIES | Stores fish species information. |
+| FAO_AREAS | Stores FAO area information. |
+| ENVIRONMENTS | Stores environment categories. |
+| MEASURES | Stores production measure information. |
+| STATUSES | Stores record status information. |
+| AQUACULTURE_PRODUCTION | Stores production records, including year and quantity, and references the lookup tables. |
 
-#
+Primary keys, foreign keys and relational constraints help maintain data integrity and reduce unnecessary repetition.
 
-# \*\*Source:\*\* https://www.fao.org/statistics/data-collection/fishery-and-aquaculture/en
+**Database design documentation:**
 
-#
+- ERD, normalization and data dictionary: `docs/design/`
+- Normalization documentation: `docs/design/normalization.md`
 
-# \- Rwanda country code: 646
+## 8. SQL and PL/SQL Implementation
 
-# \- Dataset period: 1978â€“2024
+The project uses SQL and PL/SQL to manage and analyze the production records.
 
-# \- Number of Rwanda production records: 146
+Implemented database features include:
 
-# \- Number of fish species: 5
+- SQL queries, filtering and joins.
+- Stored procedures.
+- Stored functions.
+- PL/SQL packages.
+- Explicit and implicit cursors.
+- Records and collections.
+- BULK COLLECT.
+- Exception handling.
+- Transaction control.
+- Analytical queries and SQL window functions.
+- Database triggers.
+- Auditing and access control.
 
-#
+These features support reusable database operations, data processing, reporting and controlled database activity.
 
-# The project uses Rwanda-filtered aquaculture production records.
+### Triggers and Auditing
 
-#
+Database triggers support selected database rules and auditing activities. Audit logging provides a way to review recorded database actions.
 
-# More information about the dataset is provided in `data/dataset\\\_card.md`.
+The project includes test scripts for checking selected permitted and restricted operations and reviewing audit evidence.
 
-#
+### Security and Access Control
 
-# \## 6. Database Design
+The dashboard uses a separate database account named `FISH_READONLY`.
 
-#
+This account is intended for reading the required database information rather than making changes to production records. Access restrictions and database permissions help protect the stored information.
 
-# The project uses Oracle Database 21c XE and a dedicated Pluggable Database (PDB).
+Security demonstration evidence is available in the project tests and related SQL scripts.
 
-#
+## 9. Project Innovation: Interactive Dashboard
 
-# \*\*PDB:\*\* `GROUPB\\\_29195\\\_MALISE\\\_FISH\\\_DB`
+The original proposal considered an Oracle APEX dashboard. During implementation, Python Streamlit was selected to create the interactive reporting application.
 
-#
+The dashboard connects to the actual Oracle PDB using Python's `oracledb` library and the separate read-only database account.
 
-# The normalized database contains the following tables:
+### Dashboard Features
 
-#
+- Production overview and KPI summaries.
+- Annual production charts.
+- Production comparisons by fish species.
+- Year and species filters.
+- Key production insights.
+- CSV export of filtered records.
 
-# \- COUNTRIES
+The dashboard is used for presentation and exploration, while the main data storage, database operations and security controls remain in Oracle.
 
-# \- SPECIES
+**Application documentation and source code:** `innovation/`
 
-# \- FAO\_AREAS
+See the `innovation/README.md` file for setup instructions and the screenshots folder for application evidence.
 
-# \- ENVIRONMENTS
+## 10. Data Pipeline
 
-# \- MEASURES
+The data pipeline describes how information moves from the original FAO dataset to the final dashboard reports.
 
-# \- STATUSES
+The main stages are:
 
-# \- AQUACULTURE\_PRODUCTION
+1. FAO FishStat data source.
+2. Data acquisition.
+3. Rwanda data filtering.
+4. Data preparation and validation.
+5. Relational database design.
+6. Oracle data loading.
+7. SQL and PL/SQL processing.
+8. Security and access control.
+9. Streamlit reporting and data export.
 
-#
+**Pipeline documentation and diagram:** `docs/pipeline/`
 
-# The design uses primary keys, foreign keys, and relational constraints to maintain data integrity.
+The pipeline diagram is also included in the project presentation.
 
-#
+## 11. How to Run the Project
 
-# See `docs/design/` for the ERD, normalization documentation, and data dictionary.
+The project uses Oracle Database 21c XE, Oracle SQL Developer or SQL*Plus, Python and Streamlit.
 
+### A. Database Setup
 
+1. Install and start Oracle Database 21c XE.
+2. Open SQL Developer or SQL*Plus.
+3. Connect using an account with permission to create and configure the project database.
+4. Navigate to `database/setup/`.
+5. Execute the setup scripts in numerical order, beginning with `01_create_pdb.sql` and ending with `05_verify.sql`.
+6. Connect to the project PDB: `GROUPB_29195_MALISE_FISH_DB`.
+7. Use the project schema `SANGWA_ADMIN` for the database implementation.
+8. Execute the remaining database and schema scripts in their documented order.
 
-\## Phase I: Business Process Analysis
+### B. Database Objects and Data
 
+1. Follow the SQL scripts in the database and PL/SQL folders.
+2. Create the required tables and relational constraints.
+3. Load the prepared Rwanda production records.
+4. Execute the procedures, functions, packages and analytical queries.
+5. Create and test the database triggers and auditing features.
+6. Configure and test the `FISH_READONLY` account.
+7. Run the verification and test scripts.
 
+### C. Run the Dashboard
 
-The business process is titled \*\*Aquaculture Production Data Collection, Validation, Storage and Reporting\*\*.
+1. Navigate to the `innovation/` folder.
+2. Follow the installation and configuration instructions in `innovation/README.md`.
+3. Install the Python dependencies listed in the project's requirements file, if provided.
+4. Configure the Oracle connection details using the local Streamlit secrets configuration described in the innovation documentation.
+5. Start the application using:
 
+   ```bash
+   streamlit run app.py
+   ```
 
+6. Open the local application address displayed in the terminal.
+7. Explore the dashboard using the year and species filters, charts, insights and CSV export.
 
-It explains how Rwanda's aquaculture production data moves from the FAO source through data preparation and validation, Oracle database storage, PL/SQL processing, and finally to the Streamlit analytics dashboard.
+**Important:** Database credentials and local connection secrets must be configured on the machine running the application. They must not be committed to GitHub.
 
+## 12. Challenges and Solutions
 
+### Database Connection and Configuration
 
-The process includes five actors: FAO Data Source, System Administrator, Oracle Database, Data Analyst, and Management/Dashboard User.
+**Challenge:** Connecting the Python application to the Oracle database required correct service details and connection settings.
 
+**Solution:** The application was configured to connect to the project PDB using Python's `oracledb` library.
 
+### Database Permissions
 
-\*\*Business Process Diagram:\*\* \[View the editable Canva diagram](https://canva.link/7zr3pyg390pq36t)
+**Challenge:** The dashboard initially encountered a database table access permission issue.
 
+**Solution:** A separate read-only database account was configured with the required SELECT permissions.
 
+### Data Organization
 
-\*\*Deliverables:\*\*
+**Challenge:** The original dataset needed preparation and a structured relational design.
 
-\- `docs/business\_process/Aquaculture\_Business\_Process.pdf`
+**Solution:** Data preparation, normalized tables, primary keys, foreign keys and integrity constraints were used to organize the records.
 
-\- `docs/business\_process/Aquaculture\_Business\_Process\_Explanation.pdf`
+### Dashboard Development
 
-#
+**Challenge:** Connecting Oracle data to the dashboard and displaying the results correctly required testing.
 
-# \## 7. Project Innovation
+**Solution:** The application was tested using database records, interactive filters, charts and CSV exports.
 
-#
+## 13. Results and Limitations
 
-# The original proposal included an Oracle APEX dashboard. During development, Python Streamlit was selected instead to provide a practical, interactive analytics dashboard connected to the Oracle PDB.
+### Project Results
 
-#
+The implemented project provides:
 
-# The dashboard provides:
+- An Oracle database with seven normalized tables.
+- 146 Rwanda aquaculture production records.
+- Five represented fish species.
+- SQL and PL/SQL database components.
+- Database triggers, auditing and access controls.
+- A Streamlit dashboard connected to Oracle.
+- Interactive production summaries, charts and CSV export.
 
-#
+### Limitations
 
-# \- Production overview and KPIs.
+- The project uses available FAO aquaculture production quantity records.
+- It does not provide complete coverage of all capture fisheries and fish production activities in Rwanda.
+- It does not include live sensor feeds.
+- It does not directly measure water quality or environmental sustainability.
+- Results are limited by the coverage and availability of the selected source data.
 
-# \- Annual production charts.
+## 14. Future Work
 
-# \- Production comparison by fish species.
+Possible improvements include:
 
-# \- Year and species filters.
+1. Integrating additional verified Rwanda fisheries and aquaculture data sources.
+2. Adding reliable water-quality and environmental indicators.
+3. Improving scheduled data updates.
+4. Expanding reporting and dashboard features.
+5. Exploring production forecasting when sufficient reliable historical data is available.
 
-# \- Key production insights.
+The term sustainability describes the wider motivation of this project. Direct measurement of environmental sustainability is not claimed as a completed feature.
 
-# \- CSV export of filtered production records.
+## 15. Repository Structure
 
-#
+The repository is organized into the following main project areas:
 
-# The application connects to the actual Oracle database using Python's `oracledb` library and a read-only database account.
+```text
+malise_29195_fishproduction/
+│
+├── README.md
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── dataset_card.md
+│
+├── database/
+│   ├── setup/
+│   ├── schema/
+│   └── scripts/
+│
+├── docs/
+│   ├── business_process/
+│   ├── design/
+│   ├── pipeline/
+│   ├── presentation/
+│   ├── proposal/
+│   └── research/
+│
+├── plsql/
+│   ├── procedures/
+│   ├── functions/
+│   ├── packages/
+│   ├── analytics/
+│   └── triggers/
+│
+├── queries/
+├── tests/
+├── trace/
+├── screenshots/
+│
+└── innovation/
+    ├── app.py
+    ├── README.md
+    └── screenshots/
+```
 
-#
+The folders contain the database scripts, PL/SQL implementation, documentation, testing evidence and dashboard application.
 
-# Business rules and database security controls remain implemented in Oracle PL/SQL.
+## 16. Research References
 
-#
+Food and Agriculture Organization of the United Nations. (2026). *Global aquaculture production (1950–2024): FishStat database*. https://www.fao.org/fishery/en/collection/aquaculture
 
-# See the `innovation/` folder for the application, setup instructions, and screenshots.
+Food and Agriculture Organization of the United Nations. (2026, March 31). *Global production: March 2026 update*. https://www.fao.org/statistics/events/events-detail/global-production.-march-2026-update/en
 
-#
+Ministry of Agriculture and Animal Resources. (2025). *Annual report 2024/2025*. Government of Rwanda. https://www.minagri.gov.rw/
 
-# \## 8. SQL and PL/SQL Features
+Niyibizi, L., Vidakovic, A., Norman Haldén, A., Tabaro, S. R., & Lundh, T. (2023). Aquaculture and aquafeed in Rwanda: Current status and perspectives. *Journal of Applied Aquaculture, 35*(3), 743–764. https://doi.org/10.1080/10454438.2021.2024315
 
-#
+Mwimba, R., Tabaro, S. R., & Syaghalirwa, N. (2024). Current status of Cyprinids abundance and diversity and their potential for aquaculture production in Rwanda. *Rwanda Journal of Agricultural Sciences, 3*(1), 20–37.
 
-# The project includes:
+Oracle. (2021). *Oracle Database 21c documentation*. https://docs.oracle.com/en/database/oracle/oracle-database/21/
 
-#
+Streamlit. (n.d.). *Streamlit documentation*. https://docs.streamlit.io/
 
-# \- SQL queries and joins.
+---
 
-# \- Stored procedures and functions.
-
-# \- Explicit and implicit cursors.
-
-# \- Records and collections.
-
-# \- Exception handling.
-
-# \- Transaction control.
-
-# \- Analytical queries and window functions.
-
-# \- Database triggers.
-
-# \- Auditing and access control.
-
-#
-
-# \## 9. Data Pipeline
-
-#
-
-# The project's data pipeline shows how Rwanda's aquaculture production data moves from the FAO FishStat source through data preparation, database design, Oracle data loading, PL/SQL processing, security controls, and finally to the Streamlit analytics dashboard.
-
-#
-
-# The pipeline includes nine stages, from the original dataset to the final production reports, charts, insights, and downloadable results.
-
-#
-
-# \*\*Data Pipeline Diagram:\*\* \[View the Data Pipeline Diagram](https://canva.link/eyka3tar1iumpzs)
-
-#
-
-# See `docs/pipeline/README.md` for the pipeline explanation.
-
-#
-
-# \## 10. Challenges and Solutions
-
-#
-
-# \### Database connection and configuration
-
-#
-
-# Connecting the Python application to Oracle required correct database service details and connection settings.
-
-#
-
-# \*\*Solution:\*\* The application was configured to connect to the project PDB using the `oracledb` Python library.
-
-#
-
-# \### Database permissions
-
-#
-
-# The dashboard encountered a table access permission issue.
-
-#
-
-# \*\*Solution:\*\* A read-only database account was configured with SELECT access to the production table.
-
-#
-
-# \### Data organization
-
-#
-
-# The original dataset required preparation and a normalized relational database design.
-
-#
-
-# \*\*Solution:\*\* Data preparation, staging, relational tables, and integrity constraints were used to organize the records.
-
-#
-
-# \### Application development
-
-#
-
-# Connecting the dashboard to Oracle and displaying production data correctly required testing and troubleshooting.
-
-#
-
-# \*\*Solution:\*\* The application was tested using real database records, interactive filters, charts, and CSV exports.
-
-#
-
-# \## 11. Future Work
-
-#
-
-# Future improvements may include:
-
-#
-
-# \- Integrating additional environmental and sustainability indicators.
-
-# \- Adding reliable water-quality information.
-
-# \- Improving production forecasting using historical data.
-
-# \- Introducing additional reporting features.
-
-# \- Expanding the system when more reliable Rwanda production data becomes available.
-
-#
-
-# These improvements could help users understand fish production alongside broader sustainability indicators.
-
-#
-
-# \## 12. Repository Structure
-
-#
-
-# ```text
-
-# malise\_29195\_fishproduction/
-
-# |
-
-# |-- README.md
-
-# |-- data/
-
-# |   |-- raw/
-
-# |   |-- processed/
-
-# |   |-- dataset\_card.md
-
-# |
-
-# |-- database/
-
-# |   |-- schema/
-
-# |   |-- scripts/
-
-# |   |-- setup/
-
-# |
-
-# |-- docs/
-
-# |   |-- design/
-
-# |   |-- pipeline/
-
-# |   |-- presentation/
-
-# |   |-- proposal/
-
-# |   |-- research/
-
-# |
-
-# |-- innovation/
-
-# |   |-- app.py
-
-# |   |-- README.md
-
-# |   |-- .gitignore
-
-# |   |-- .streamlit/
-
-# |   |-- screenshots/
-
-# |
-
-# |-- plsql/
-
-# |   |-- analytics/
-
-# |   |-- functions/
-
-# |   |-- packages/
-
-# |   |-- procedures/
-
-# |   |-- Triggers/
-
-# |   |-- README.md
-
-# |
-
-# |-- queries/
-
-# |-- screenshots/
-
-# |-- tests/
-
-# |   |-- scripts/
-
-# |-- trace/
-
-# ```
-
-#
-
-# \## 13. Research References
-
-#
-
-# See `docs/research/research\\\_log.md` for the research sources and notes used in this project.
-
-#
-
-# The FAO dataset source is provided in Section 5.
+**Project:** Rwanda Fish Production and Sustainability Monitoring System  
+**Student:** Malise Uwase Sangwa  
+**Student ID:** 29195  
+**Course:** INSY 8311 – Database Development with PL/SQL

@@ -62,24 +62,19 @@ The dataset is a selected set of aquaculture quantity records. It does not repre
 The dataset card documents the source, selection, fields, preparation, record count and applicable source licence or usage terms. Users should refer to the FAO source and dataset card for the applicable terms of use.
 
 ## 6. Business Process Analysis
+## 6. Business Process Analysis
 
 The business process is titled **Aquaculture Production Data Collection, Validation, Storage and Reporting**.
 
-It explains how information moves through the system:
+It explains how Rwanda's aquaculture production data moves from the FAO source through data preparation and validation, Oracle database storage, PL/SQL processing, and finally to the Streamlit analytics dashboard.
 
-1. Obtain the production dataset from FAO.
-2. Prepare and filter the records for Rwanda.
-3. Validate and organize the data.
-4. Store the records in the Oracle database.
-5. Process and analyze information using SQL and PL/SQL.
-6. Present results through the Streamlit dashboard.
+The process involves five actors: FAO Data Source, System Administrator, Oracle Database, Data Analyst, and Management/Dashboard User.
 
-The process involves the FAO data source, system administrator, Oracle database, data analyst and dashboard user.
+**Business Process Diagram:** [View the updated diagram](docs/business_process/Aquaculture_Business_Process.png)
 
-**Modelling tool:** Canva.
+**Editable Diagram:** [Download the Draw.io file](docs/business_process/Aqualculture_process.drawio)
 
-- [View the editable business process diagram](https://canva.link/7zr3pyg390pq36t)
-- Business process documents: `docs/business_process/`
+**Explanation:** [Read the business process explanation](docs/business_process/Aquaculture_Business_Process_Explanation.pdf)
 
 ## 7. Database Design
 

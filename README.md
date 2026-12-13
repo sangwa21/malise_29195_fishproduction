@@ -61,7 +61,7 @@ The dataset is a selected set of aquaculture quantity records. It does not repre
 
 The dataset card documents the source, selection, fields, preparation, record count and applicable source licence or usage terms. Users should refer to the FAO source and dataset card for the applicable terms of use.
 
-## 6. Business Process Analysis
+
 ## 6. Business Process Analysis
 
 The business process is titled **Aquaculture Production Data Collection, Validation, Storage and Reporting**.
